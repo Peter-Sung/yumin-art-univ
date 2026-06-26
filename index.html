@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>27학년도 유민이 미대 입시전략 인사이트</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+:root{
+  --ink:#2c2622; --ink-soft:#6b6258; --line:#e7ded0;
+  --paper:#fbf8f3; --paper-2:#fffdf9; --shell:#d9cfc0;
+  --terra:#c3573c; --terra-soft:#f1dcd4;
+  --sage:#7c8b6f; --sage-soft:#e4eadd;
+  --plum:#6c5b73; --plum-soft:#e8e1ec;
+  --gold:#c9982f; --gold-soft:#f6ecd2;
+  --teal:#3f8a86; --teal-soft:#d8ebe9;
+  --rose:#b24a63; --rose-soft:#f3dde3;
+  --blue:#3f6ea5; --blue-soft:#dce7f3;
+  --gray:#9a9286; --gray-soft:#ece8e0;
+  --nav-h:64px; --top-h:62px;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none;-ms-overflow-style:none;}
+*::-webkit-scrollbar{width:0;height:0;display:none;}
+html,body{margin:0;padding:0;}
+body{
+  background:#cbbfae;
+  background-image:radial-gradient(circle at 50% -10%, #ded3c2, #c2b6a3 70%);
+  color:var(--ink); min-height:100vh; line-height:1.5;
+}
+.app{
+  position:relative; max-width:430px; margin:0 auto; min-height:100vh;
+  background:var(--paper); box-shadow:0 0 60px rgba(60,45,30,.28);
+  overflow:hidden;
+}
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:60;
+  width:100%; max-width:430px; height:var(--top-h);
+  display:flex; align-items:center; gap:10px;
+  padding:14px 18px; background:rgba(251,248,243,.94);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.topbar .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--terra),var(--gold));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;
+  box-shadow:0 4px 10px rgba(195,87,60,.35);
+}
+.topbar .ttl{font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.25;}
+.topbar .ttl small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.2px;}
+/* ---------- screens ---------- */
+.screen{display:none;}
+.screen.active{display:block;}
+.scroll-area{padding:calc(var(--top-h) + 12px) 16px calc(var(--nav-h) + 26px);}
+/* ---------- home ---------- */
+.hero{
+  position:relative;border-radius:20px;overflow:hidden;padding:22px 20px 20px;
+  color:#fff;background:linear-gradient(140deg,#3a2f2a,#5d4035 55%,#8a5238);
+  box-shadow:0 12px 26px rgba(60,40,25,.3);
+}
+.hero:before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,140,.45),transparent 70%);}
+.hero .eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;opacity:.85;text-transform:uppercase;}
+.hero h1{font-size:23px;line-height:1.3;margin:8px 0 4px;font-weight:800;letter-spacing:-.5px;}
+.hero p{margin:6px 0 0;font-size:12.5px;opacity:.9;}
+.hero .palette{display:flex;gap:6px;margin-top:14px;}
+.hero .palette span{width:26px;height:8px;border-radius:4px;}
+.section-h{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 12px;}
+.section-h h2{font-size:15px;font-weight:800;letter-spacing:-.3px;margin:0;}
+.section-h .more{font-size:11px;color:var(--ink-soft);font-weight:600;}
+.sort-toggle{display:flex;gap:3px;background:var(--gray-soft);padding:3px;border-radius:999px;}
+.sort-toggle button{border:none;background:none;font-size:11px;font-weight:700;color:var(--ink-soft);padding:5px 11px;border-radius:999px;cursor:pointer;}
+.sort-toggle button.on{background:var(--paper-2);color:var(--terra);box-shadow:0 1px 3px rgba(60,40,25,.15);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.stat{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1;}
+.stat span{font-size:10.5px;color:var(--ink-soft);font-weight:600;}
+.stat.lv-sang b{color:var(--rose);}
+.stat.lv-so b{color:var(--gold);}
+.stat.lv-an b{color:var(--sage);}
+.stat.lv-ha b{color:var(--blue);}
+/* upcoming */
+.up-list{display:flex;flex-direction:column;gap:9px;}
+.up-item{display:flex;align-items:center;gap:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;}
+.up-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;}
+.up-item .u-main{flex:1;min-width:0;}
+.up-item .u-main b{font-size:16px;font-weight:800;display:block;letter-spacing:-.3px;}
+.up-item .u-main span{font-size:12px;color:var(--ink-soft);font-weight:600;}
+.up-item .u-dday{font-size:25px;font-weight:800;color:var(--terra);white-space:nowrap;letter-spacing:-.5px;line-height:1;}
+.up-item .u-dday.k-contest{color:var(--blue);}
+/* shortcut cards */
+.cards{display:flex;flex-direction:column;gap:11px;}
+.card-link{
+  display:block;text-align:left;width:100%;cursor:pointer;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px 15px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.card-link:active{transform:scale(.985);box-shadow:0 6px 16px rgba(60,40,25,.12);}
+.card-link .cl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.card-link .cl-title{flex:1;min-width:0;line-height:1.3;}
+.card-link .cl-school{font-size:17.5px;font-weight:800;letter-spacing:-.3px;}
+.card-link .cl-dept{font-size:14px;color:var(--ink-soft);font-weight:700;margin-left:6px;}
+.card-link .cl-pills{display:flex;gap:5px;flex:0 0 auto;align-items:center;}
+.card-link .cl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;}
+.lv-pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;}
+/* badges / hashtags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.2;white-space:nowrap;}
+.t-terra{background:var(--terra-soft);color:#9c3c25;}
+.t-sage{background:var(--sage-soft);color:#4f5f43;}
+.t-plum{background:var(--plum-soft);color:#574860;}
+.t-gold{background:var(--gold-soft);color:#9a7011;}
+.t-teal{background:var(--teal-soft);color:#2c6a66;}
+.t-rose{background:var(--rose-soft);color:#8c324a;}
+.t-blue{background:var(--blue-soft);color:#2f568a;}
+.t-gray{background:var(--gray-soft);color:#6f685c;}
+/* ---------- insight ---------- */
+#screen-insight.active{display:flex;flex-direction:column;height:100vh;padding-top:var(--top-h);}
+.insight-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--paper);}
+.insight-bar .nav-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.insight-bar .nav-btn:active{background:var(--line);}
+.insight-bar .idx{font-size:21px;font-weight:800;letter-spacing:-.3px;}
+.insight-bar .idx span{color:var(--ink-soft);font-weight:700;font-size:15px;}
+.dots{display:flex;gap:5px;justify-content:center;padding:8px 0 6px;flex-wrap:wrap;background:var(--paper);}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block;cursor:pointer;transition:all .2s;}
+.dots i.on{background:var(--terra);width:18px;border-radius:3px;}
+.flick{
+  flex:1;display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.flick::-webkit-scrollbar{display:none;}
+.page{
+  flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;
+  padding:16px 16px calc(var(--nav-h) + 26px);-webkit-overflow-scrolling:touch;
+}
+.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.p-head .ph-title{flex:1;min-width:0;line-height:1.25;}
+.p-head .ph-school{font-size:27px;font-weight:800;letter-spacing:-.5px;}
+.p-head .ph-dept{font-size:18px;color:var(--terra);font-weight:700;margin-left:7px;white-space:nowrap;}
+.lv-corner{flex:0 0 auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.page .tag{font-size:13px;padding:5px 11px;}
+.page .lv-pill{font-size:12px;padding:4px 11px;}
+.block{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px;}
+.block .b-title{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--ink-soft);text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:7px;}
+.block .b-title i{color:var(--terra);}
+/* 수상이력 (펼치기/접기) */
+.award-head{justify-content:space-between;cursor:pointer;margin-bottom:0 !important;user-select:none;}
+.block.has-body .award-body{margin-top:11px;}
+.block .b-title .toggle-ic{color:var(--ink-soft);transition:transform .25s ease;}
+.block.collapsed .award-body{display:none;}
+.block.collapsed .award-head{margin-bottom:0 !important;}
+.block.collapsed .b-title .toggle-ic{transform:rotate(180deg);}
+.award-item + .award-item{margin-top:20px;}
+.award-cap{font-size:14px;font-weight:700;color:#473f37;margin-bottom:9px;line-height:1.55;}
+.award-img{width:100%;border-radius:12px;display:block;border:1px solid var(--line);}
+/* countdown */
+.cd-grid{display:flex;flex-direction:column;gap:10px;}
+.cd{border-radius:13px;padding:13px 15px;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.cd.k-d1{background:linear-gradient(120deg,#b24a63,#8c324a);}
+.cd.k-silgi{background:linear-gradient(120deg,#c3573c,#9c3c25);}
+.cd.k-interview{background:linear-gradient(120deg,#6c5b73,#574860);}
+.cd.k-final{background:linear-gradient(120deg,#3f8a86,#2c6a66);}
+.cd.done{filter:grayscale(.5);opacity:.78;}
+.cd .cd-info{min-width:0;}
+.cd .cd-label{font-size:14px;font-weight:800;letter-spacing:.2px;opacity:.97;}
+.cd .cd-date{font-size:12.5px;opacity:.85;margin-top:2px;}
+.cd .cd-clock{font-size:18.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.3px;white-space:nowrap;text-align:right;}
+.cd .cd-clock small{font-size:11px;font-weight:600;opacity:.82;margin:0 3px 0 1px;}
+/* info rows */
+.info-row{display:flex;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line);}
+.info-row:last-child{border-bottom:none;}
+.info-row .k{flex:0 0 92px;color:var(--ink-soft);font-weight:700;}
+.info-row .v{flex:1;font-weight:600;white-space:pre-line;}
+.mojip{font-size:14px;white-space:pre-line;line-height:1.6;font-weight:600;color:#473f37;}
+/* seonbal table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 4px;text-align:center;}
+.tbl th{background:var(--paper);font-weight:800;color:var(--ink-soft);font-size:12.5px;}
+.tbl td b{color:var(--terra);}
+.chart-wrap{position:relative;height:215px;margin-top:4px;}
+.chart-note{font-size:12px;color:var(--ink-soft);margin-top:8px;text-align:right;}
+.ipgyeol-detail{margin-top:11px;display:flex;flex-direction:column;gap:6px;}
+.ipg-line{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 10px;white-space:pre-line;}
+.ipg-line b{color:var(--plum);font-weight:800;}
+.empty-note{font-size:13.5px;color:var(--ink-soft);text-align:center;padding:14px 0;}
+.extra{font-size:14px;white-space:pre-line;line-height:1.65;color:#473f37;font-weight:500;}
+/* ---------- calendar ---------- */
+.cal-intro{font-size:12px;color:var(--ink-soft);margin:2px 4px 14px;}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 4px 16px;}
+.legend span{font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;}
+.legend i{width:10px;height:10px;border-radius:3px;}
+.month{margin-bottom:22px;}
+.month-h{font-size:19px;font-weight:800;margin:0 4px 11px;display:flex;align-items:baseline;gap:8px;}
+.month-h small{font-size:13px;color:var(--ink-soft);font-weight:600;}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px;}
+.dow div{text-align:center;font-size:13px;font-weight:800;color:var(--ink-soft);padding:5px 0;}
+.dow .sun{color:var(--rose);}
+.dow .sat{color:var(--blue);}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cell{min-height:54px;border-radius:9px;padding:5px 3px 4px;background:var(--paper-2);border:1px solid transparent;}
+.cell.empty{background:transparent;}
+.cell.has{border-color:var(--line);background:#fff;}
+.cell.today{outline:2px solid var(--terra);outline-offset:-1px;background:var(--terra-soft);}
+.cell.today .dnum{color:var(--terra);font-weight:800;}
+.cell .dnum{font-size:13.5px;font-weight:700;text-align:center;}
+.cell .dnum.sun{color:var(--rose);}
+.cell .dnum.sat{color:var(--blue);}
+.cell .evdots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:4px;}
+.cell .evdots i{width:7px;height:7px;border-radius:50%;}
+.agenda{margin:8px 2px 0;display:flex;flex-direction:column;gap:8px;}
+.ag-row{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;}
+.ag-date{flex:0 0 46px;text-align:center;}
+.ag-date b{font-size:18px;font-weight:800;display:block;line-height:1;}
+.ag-date span{font-size:11.5px;color:var(--ink-soft);font-weight:700;}
+.ag-evs{flex:1;display:flex;flex-direction:column;gap:6px;}
+.ag-ev{font-size:13.5px;display:flex;align-items:center;gap:7px;}
+.ag-ev i{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.ag-ev b{font-weight:800;}
+.ag-ev .ev-kind{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap;}
+/* event colors */
+.ev-d1{background:var(--rose);} .ek-d1{background:var(--rose-soft);color:#8c324a;}
+.ev-silgi{background:var(--terra);} .ek-silgi{background:var(--terra-soft);color:#9c3c25;}
+.ev-interview{background:var(--plum);} .ek-interview{background:var(--plum-soft);color:#574860;}
+.ev-final{background:var(--teal);} .ek-final{background:var(--teal-soft);color:#2c6a66;}
+.ev-apply{background:var(--gold);} .ek-apply{background:var(--gold-soft);color:#9a7011;}
+.ev-contest{background:var(--blue);} .ek-contest{background:var(--blue-soft);color:#2f568a;}
+/* ---------- gallery ---------- */
+.gal-head{text-align:center;padding:8px 0 2px;}
+.gal-head .eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase;color:var(--terra);}
+.gal-title{font-size:29px;font-weight:800;letter-spacing:-.6px;margin:9px 0 7px;line-height:1.2;}
+.gal-sub{font-size:13px;color:var(--ink-soft);margin:0;font-weight:600;}
+.gal-divider{height:1px;background:linear-gradient(90deg,transparent,var(--line) 30%,var(--line) 70%,transparent);margin:18px 0 24px;}
+.art{margin:0 0 34px;}
+.art:last-child{margin-bottom:6px;}
+.art-no{display:flex;align-items:center;gap:9px;margin:0 2px 10px;}
+.art-no b{font-size:17px;font-weight:800;color:var(--terra);letter-spacing:.4px;}
+.art-no span{font-size:12.5px;color:var(--ink-soft);font-weight:700;}
+.art-no .ln{flex:1;height:1px;background:var(--line);}
+.art img{width:100%;border-radius:14px;display:block;background:#fff;box-shadow:0 12px 28px rgba(60,40,25,.18);}
+/* ---------- footer & nav ---------- */
+.footer{text-align:center;font-size:10.5px;color:var(--ink-soft);padding:20px 16px calc(var(--nav-h) + 18px);}
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;
+  width:100%;max-width:430px;height:var(--nav-h);
+  display:flex;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+.bottom-nav button{
+  flex:1;border:none;background:none;cursor:pointer;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:10.5px;font-weight:700;padding-top:6px;
+}
+.bottom-nav button i{font-size:18px;}
+.bottom-nav button.on{color:var(--terra);}
+.bottom-nav button.on i{transform:translateY(-1px);}
+@media (max-width:380px){
+  .hero h1{font-size:20px;}
+  .stat b{font-size:18px;}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="mark"><i class="fa-solid fa-palette"></i></div>
+    <div class="ttl">유민이 미대 입시전략<small>27학년도 수시 인사이트 대시보드</small></div>
+  </header>
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="scroll-area">
+      <div class="hero">
+        <div class="eyebrow">2027 ADMISSION STRATEGY</div>
+        <h1>27학년도 유민이<br>미대 입시전략 인사이트</h1>
+        <p>지원 후보 학과별 일정 · 입결 · 경쟁률을 한눈에</p>
+        <div class="palette"><span style="background:#c3573c"></span><span style="background:#c9982f"></span><span style="background:#7c8b6f"></span><span style="background:#3f8a86"></span><span style="background:#6c5b73"></span></div>
+      </div>
+
+      <div class="section-h"><h2>지원 후보 요약</h2><span class="more" id="total-line"></span></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="section-h"><h2>다가오는 일정</h2><span class="more">D-day 순</span></div>
+      <div class="up-list" id="upcoming"></div>
+
+      <div class="section-h"><h2>학교 · 학과 바로가기</h2>
+        <div class="sort-toggle" id="sort-toggle">
+          <button data-sort="level" class="on">지원수준순</button>
+          <button data-sort="pos">지원가능성순</button>
+        </div>
+      </div>
+      <div class="cards" id="home-cards"></div>
+
+      <div class="footer">© 2026 유민입시전략 (by.맹이뿌지). All rights reserved.</div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section id="screen-insight" class="screen">
+    <div class="insight-bar">
+      <button class="nav-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="idx"><span id="cur-meta"></span></div>
+      <button class="nav-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="flick" id="flick"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="screen-calendar" class="screen">
+    <div class="scroll-area">
+      <div class="section-h"><h2>입시 캘린더</h2><span class="more">2026.07 – 12</span></div>
+      <div class="legend">
+        <span><i class="ev-d1"></i>1단계 발표</span>
+        <span><i class="ev-silgi"></i>실기고사</span>
+        <span><i class="ev-contest"></i>실기대회</span>
+        <span><i class="ev-interview"></i>면접</span>
+        <span><i class="ev-final"></i>최종발표</span>
+        <span><i class="ev-apply"></i>수시접수</span>
+      </div>
+      <div id="calendar"></div>
+      <div class="footer">© 2026 유민입시전략 (by.맹이뿌지). All rights reserved.</div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="screen-gallery" class="screen">
+    <div class="scroll-area">
+      <div class="gal-head">
+        <div class="eyebrow">ART GALLERY</div>
+        <h1 class="gal-title">성유민 작품 갤러리</h1>
+        <p class="gal-sub">총 15점의 작품을 감상해 보세요</p>
+      </div>
+      <div class="gal-divider"></div>
+      <div id="gallery"></div>
+      <div class="footer">© 2026 유민입시전략 (by.맹이뿌지). All rights reserved.</div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <nav class="bottom-nav">
+    <button data-screen="home" class="on"><i class="fa-solid fa-house"></i>홈</button>
+    <button data-screen="insight"><i class="fa-solid fa-layer-group"></i>인사이트</button>
+    <button data-screen="calendar"><i class="fa-regular fa-calendar"></i>캘린더</button>
+    <button data-screen="gallery"><i class="fa-regular fa-images"></i>갤러리</button>
+  </nav>
+</div>
+
+<script>
+const DATA = [
+  {
+    "id": 1,
+    "level": "상향",
+    "possibility": "지원가능성 낮음",
+    "school": "숙명여대",
+    "dept": "산업디자인",
+    "jeonhyeong": "예능창의인재",
+    "jiwonGubun": "실기",
+    "method": "다단계 (10배수)",
+    "d1Raw": "10월 7일(수) 17시",
+    "d1": "2026-10-07 17:00",
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 17일(토)",
+    "silgi": "2026-10-17",
+    "finalRaw": "10월 27일(화) 17시",
+    "final": "2026-10-27 17:00",
+    "suneungBefore": "O",
+    "mojip": "1단계 : 학생부(교과) 100%\n2단계 : 실기 100% (3절 5시간, 제시물 모름, 용지 방향 당일 지정)",
+    "seonbal": {
+      "27": "11",
+      "26": "11 (1)",
+      "25": "11 (0)",
+      "24": "11 (0)"
+    },
+    "ipgyeol": {
+      "26": "2.30 (1단계 합격평균)",
+      "25": "2.58	 (1단계 합격평균)",
+      "24": "2.25 (1단계 합격평균)"
+    },
+    "gyeongjaeng": {
+      "26": "14.27",
+      "25": "19.45",
+      "24": "12.45"
+    },
+    "extra": "- 국어,영어,사회의 \"공통 및 일반선택\"(80%), \"진로선택\"(20%) 석차등급을 환산하여 반영"
+  },
+  {
+    "id": 2,
+    "level": "상향",
+    "possibility": "지원가능성 유력",
+    "school": "숙명여대",
+    "dept": "환경디자인",
+    "jeonhyeong": "예능창의인재",
+    "jiwonGubun": "실기",
+    "method": "다단계 (10배수)",
+    "d1Raw": "10월 7일(수) 17시",
+    "d1": "2026-10-07 17:00",
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 17일(토)",
+    "silgi": "2026-10-17",
+    "finalRaw": "10월 27일(화) 17시",
+    "final": "2026-10-27 17:00",
+    "suneungBefore": "O",
+    "mojip": "1단계 : 학생부(교과) 100%\n2단계 : 실기 100% (3절 5시간, 제시물 모름, 용지 방향 당일 지정)",
+    "seonbal": {
+      "27": "11",
+      "26": "11 (3)",
+      "25": "11 (3)",
+      "24": "11 (5)"
+    },
+    "ipgyeol": {
+      "26": "2.68 (1단계 합격평균)",
+      "25": "2.49 (1단계 합격평균)",
+      "24": "2.56 (1단계 합격평균)"
+    },
+    "gyeongjaeng": {
+      "26": "12.45",
+      "25": "12.36",
+      "24": "13.45"
+    },
+    "extra": "- 국어,영어,사회의 \"공통 및 일반선택\"(80%), \"진로선택\"(20%) 석차등급을 환산하여 반영\n- 환경디자인과 지원자 수\n  > 24년 148명(-38명), 25년 136명(-26명), 26년 137명(-27명)"
+  },
+  {
+    "id": 3,
+    "level": "소신",
+    "possibility": "지원가능성 낮음",
+    "school": "경희대(국제)",
+    "dept": "산업디자인",
+    "jeonhyeong": "실기우수자",
+    "jiwonGubun": "실기",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 9일(금) 9시",
+    "silgi": "2026-10-09 09:00",
+    "finalRaw": "11월 25일(수)",
+    "final": "2026-11-25",
+    "suneungBefore": "",
+    "mojip": "학생부 40% (교과 28%+비교과12%)\n+실기 60%  (3절 4시간, 제시물 모름)",
+    "seonbal": {
+      "27": "18",
+      "26": "18 (2)",
+      "25": "10 (1)",
+      "24": "10 (2)"
+    },
+    "ipgyeol": {
+      "26": "",
+      "25": "",
+      "24": ""
+    },
+    "gyeongjaeng": {
+      "26": "35.8",
+      "25": "42.8",
+      "24": "54.7"
+    },
+    "extra": "- (국어,영어) 공통, 일반선택과목 석차등급을 환산하여 반영\n- 내신 과목별 3~4등급까지만 변별력 있음"
+  },
+  {
+    "id": 4,
+    "level": "소신",
+    "possibility": "지원가능성 확실",
+    "school": "경희대(국제)",
+    "dept": "환경조경디자인",
+    "jeonhyeong": "실기우수자",
+    "jiwonGubun": "실기",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 10일(토) 14시",
+    "silgi": "2026-10-10 14:00",
+    "finalRaw": "11월 25일(수)",
+    "final": "2026-11-25",
+    "suneungBefore": "",
+    "mojip": "학생부 40% (교과 28%+비교과12%)\n +실기 60%  (3절 4시간, 제시물 모름)",
+    "seonbal": {
+      "27": "14",
+      "26": "9 (0)",
+      "25": "9 (0)",
+      "24": "9 (1)"
+    },
+    "ipgyeol": {
+      "26": "",
+      "25": "",
+      "24": ""
+    },
+    "gyeongjaeng": {
+      "26": "36.2",
+      "25": "45.7",
+      "24": "36.8"
+    },
+    "extra": "- (국어,영어) 공통, 일반선택과목 석차등급을 환산하여 반영\n- 내신 과목별 3~4등급까지만 변별력 있음\n- 모집인원 증가로 경쟁률 대폭 상승 예상, 추합 기대불가"
+  },
+  {
+    "id": 5,
+    "level": "소신",
+    "possibility": "지원가능성 확실",
+    "school": "경희대(국제)",
+    "dept": "환경조경디자인",
+    "jeonhyeong": "네오르네상스",
+    "jiwonGubun": "학종 (비실기)",
+    "method": "다단계 (3배수)",
+    "d1Raw": "11월 25일(수)",
+    "d1": "2026-11-25",
+    "interviewRaw": "12월 5일(토) 9시",
+    "interview": "2026-12-05 09:00",
+    "silgiRaw": "",
+    "silgi": null,
+    "finalRaw": "12월 18일(금)",
+    "final": "2026-12-18",
+    "suneungBefore": "",
+    "mojip": "1단계 : 서류 100%\n2단계 : 성적 70%+면접 30%",
+    "seonbal": {
+      "27": "10",
+      "26": "10 (5)",
+      "25": "10 (4)",
+      "24": "10 (8)"
+    },
+    "ipgyeol": {
+      "26": "2.7 (합격자평균)\n2.59 (최종50%cut)\n3.05 (최종70%cut)",
+      "25": "3.54 (합격자평균)\n2.83 (최종50%cut)\n3.44 (최종70%cut)",
+      "24": "2.73 (합격자평균)\n2.09 (최종50%cut)\n2.44 (최종70%cut)"
+    },
+    "gyeongjaeng": {
+      "26": "18",
+      "25": "13.4",
+      "24": "9.9"
+    },
+    "extra": "- 추합률 50%이상 (예비 5번까지 합격권)\n- 3등급 안쪽에서 안정권 형성"
+  },
+  {
+    "id": 6,
+    "level": "소신",
+    "possibility": "지원가능성 확실",
+    "school": "한양대(에리카)",
+    "dept": "디자인계열",
+    "jeonhyeong": "재능우수자",
+    "jiwonGubun": "실기",
+    "method": "다단계 (10배수)",
+    "d1Raw": "10월 13일(화) 18시",
+    "d1": "2026-10-13 18:00",
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 24일(토)",
+    "silgi": "2026-10-24",
+    "finalRaw": "11월 13일(금) 18시",
+    "final": "2026-11-13 18:00",
+    "suneungBefore": "O",
+    "mojip": "1단계 : 서류 100%\n2단계 : 1단계 성적 20% +실기 80% (3절 5시간, 제시물 사전 공개됨)",
+    "seonbal": {
+      "27": "40",
+      "26": "40",
+      "25": "40",
+      "24": "-"
+    },
+    "ipgyeol": {
+      "26": "-",
+      "25": "-",
+      "24": "-"
+    },
+    "gyeongjaeng": {
+      "26": "25.18",
+      "25": "31.78",
+      "24": "-"
+    },
+    "extra": "- 실기 반영 비율(80%)이 매우 높아 실기력이 당락을 결정하는 핵심\n- 내신 성적은 1단계 통과(10배수)를 위한 최소 기준 정도로 활용"
+  },
+  {
+    "id": 7,
+    "level": "안정",
+    "possibility": "지원가능성 낮음",
+    "school": "중앙대(다빈치)",
+    "dept": "산업디자인",
+    "jeonhyeong": "실기형",
+    "jiwonGubun": "실기",
+    "method": "다단계 (20배수)",
+    "d1Raw": "10월 13일(화) 14시",
+    "d1": "2026-10-13 14:00",
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 31일(토)",
+    "silgi": "2026-10-31",
+    "finalRaw": "11월 17일(화) 14시",
+    "final": "2026-11-17 14:00",
+    "suneungBefore": "O",
+    "mojip": "1단계 : 교과 75%+비교과 25%\n2단계 : 교과 15%+비교과 5%\n          +실기 80% (3절 5시간, 제시물 모름)",
+    "seonbal": {
+      "27": "5",
+      "26": "5 (1)",
+      "25": "5 (3)",
+      "24": "5 (3)"
+    },
+    "ipgyeol": {
+      "26": "3.0 (교과평균)",
+      "25": "2.9 (교과평균)",
+      "24": "3.1 (교과평균)"
+    },
+    "gyeongjaeng": {
+      "26": "19.6",
+      "25": "23",
+      "24": ""
+    },
+    "extra": "- 국어, 영어, 사회교과의 전 과목 석차등급의 환산점수 활용"
+  },
+  {
+    "id": 8,
+    "level": "안정",
+    "possibility": "지원가능성 높음",
+    "school": "중앙대(다빈치)",
+    "dept": "실내환경디자인",
+    "jeonhyeong": "융합형인재",
+    "jiwonGubun": "학종 (비실기)",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "",
+    "silgi": null,
+    "finalRaw": "12월 18일(금) 14시",
+    "final": "2026-12-18 14:00",
+    "suneungBefore": "",
+    "mojip": "서류 100%",
+    "seonbal": {
+      "27": "7",
+      "26": "7 (6)",
+      "25": "7 (5)",
+      "24": "7 (6)"
+    },
+    "ipgyeol": {
+      "26": "4 (지원자평균)\n3.63 (합격자평균)\n3.53 (등록자50%cut)\n3.56 (등록자70%cut)",
+      "25": "4.01 (지원자평균)\n3.66 (합격자평균)\n3.42 (등록자50%cut)\n3.85 (등록자70%cut)",
+      "24": "미공개 (지원자평균)\n3.6 (합격자평균)\n미공개 (등록자50%cut)\n미공개 (등록자70%cut)"
+    },
+    "gyeongjaeng": {
+      "26": "22.4",
+      "25": "25.9",
+      "24": "33.9"
+    },
+    "extra": "- 높은 추합률 (전체 내신 3.5 이내 필요)\n- 생기부 내 진로역량에 대한 평가비중이 높음. 따라서 전공 적성에 대한 내용이 생기부에 잘 적혀있으면 좋음"
+  },
+  {
+    "id": 9,
+    "level": "하향",
+    "possibility": "지원가능성 낮음",
+    "school": "서울여대",
+    "dept": "산업디자인",
+    "jeonhyeong": "바롬인재서류",
+    "jiwonGubun": "학종 (비실기)",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "",
+    "silgi": null,
+    "finalRaw": "12월 18일(금) 18시",
+    "final": "2026-12-18 18:00",
+    "suneungBefore": "",
+    "mojip": "서류 100%",
+    "seonbal": {
+      "27": "6",
+      "26": "6 (10)",
+      "25": "6 (8)",
+      "24": "6 (6)"
+    },
+    "ipgyeol": {
+      "26": "1.3 (등록자 최고)\n2.9 (등록자 평균)\n4.3 (등록자 최저)",
+      "25": "1.6 (등록자 최고)\n2.8 (등록자 평균)\n3.6 (등록자 최저)",
+      "24": "1.9 (등록자 최고)\n2.8 (등록자 평균)\n3.3 (등록자 최저)"
+    },
+    "gyeongjaeng": {
+      "26": "11.33",
+      "25": "10.33",
+      "24": "10.17"
+    },
+    "extra": "- 서류평가기준 : 학업역량(40%), 진로역량(35%), 공동체역량(25%)\n- 입결등급이 높음. 평가기준에 생활기록부가 적절한지 다시 검토할 필요가 있음"
+  },
+  {
+    "id": 10,
+    "level": "하향",
+    "possibility": "지원가능성 낮음",
+    "school": "성신여대",
+    "dept": "디자인과",
+    "jeonhyeong": "일반학생",
+    "jiwonGubun": "실기",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 10일(토)",
+    "silgi": "2026-10-10",
+    "finalRaw": "12월 18일(금) 18시",
+    "final": "2026-12-18 18:00",
+    "suneungBefore": "",
+    "mojip": "학생부 30% (교과 27%+비교과 3%로 배분)\n+ 실기 70% (4절 4시간, 제시물 모름)",
+    "seonbal": {
+      "27": "16",
+      "26": "-",
+      "25": "10 (2)",
+      "24": "16 (5)"
+    },
+    "ipgyeol": {
+      "26": "-",
+      "25": "3.59\n(등록자 평균)",
+      "24": "3.42\n(등록자 평균)"
+    },
+    "gyeongjaeng": {
+      "26": "-",
+      "25": "75.40",
+      "24": "43.31"
+    },
+    "extra": "- 26년도 정시로만 선발했기에 수시 경쟁률과 입결정보 없음\n  수시기준 3.5등급 수준이고 경쟁률이 매우 높음\n- (국어,영어,사회) 석차등급을 환산하여 반영\n- 1~5등급까지 환산배점 변별력이 없어 실기가 중요"
+  },
+  {
+    "id": 11,
+    "level": "하향",
+    "possibility": "지원가능성 높음",
+    "school": "가천대(글로벌)",
+    "dept": "산업디자인",
+    "jeonhyeong": "실기우수자",
+    "jiwonGubun": "실기",
+    "method": "일괄",
+    "d1Raw": "",
+    "d1": null,
+    "interviewRaw": "",
+    "interview": null,
+    "silgiRaw": "10월 9일(금)",
+    "silgi": "2026-10-09",
+    "finalRaw": "11월 14일(토)",
+    "final": "2026-11-14",
+    "suneungBefore": "O",
+    "mojip": "학생부 30% (교과 only)\n+ 실기 70% (3절 4시간, 제시물 모름)",
+    "seonbal": {
+      "27": "30",
+      "26": "30 (10)",
+      "25": "30 (9)",
+      "24": "8 (4)"
+    },
+    "ipgyeol": {
+      "26": "5.07 (등록자50%cut)\n5.39 (등록자70%cut)\n5.75 (등록자90%cut)",
+      "25": "- (등록자50%cut)\n5.69 (등록자70%cut)\n6.11 (등록자90%cut)",
+      "24": "- (등록자50%cut)\n4.93 (등록자70%cut)\n5.15 (등록자90%cut)"
+    },
+    "gyeongjaeng": {
+      "26": "23.37",
+      "25": "18.9",
+      "24": "63.8"
+    },
+    "extra": "- 입결등급은 의미없음\n- (국어,영어) 공통, 일반선택과목 석차등급을 환산하여 반영\n- 1~6등급까지 환산배점 변별력이 없어 실기가 중요"
+  }
+];
+
+/* ============ helpers ============ */
+const KIND = {
+  d1:{label:'1단계 합격 발표', short:'1단계 발표', cls:'d1'},
+  interview:{label:'면접', short:'면접', cls:'interview'},
+  silgi:{label:'실기고사', short:'실기', cls:'silgi'},
+  final:{label:'최종 발표', short:'최종발표', cls:'final'},
+  apply:{label:'수시접수', short:'수시접수', cls:'apply'},
+  contest:{label:'실기대회', short:'실기대회', cls:'contest'},
+};
+// 원본 데이터에 없는 추가 일정 (실기대회)
+const EXTRA_CONTEST = [
+  {m:7,d:11,school:'상명대'}, {m:7,d:12,school:'상명대'},
+  {m:8,d:1,school:'동덕여대'}, {m:8,d:2,school:'동덕여대'}, {m:8,d:11,school:'가천대'},
+];
+const LEVEL_RANK={'상향':4,'소신':3,'안정':2,'하향':1};
+const POS_RANK={'확실':4,'유력':3,'높음':2,'낮음':1};
+const WD = ['일','월','화','수','목','금','토'];
+function parseDT(s){ // 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM'
+  if(!s) return null;
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}):(\d{2}))?$/);
+  if(!m) return null;
+  return new Date(+m[1], +m[2]-1, +m[3], m[4]?+m[4]:0, m[5]?+m[5]:0, 0);
+}
+function fmtKDate(d, withTime){
+  const s = `${d.getMonth()+1}월 ${d.getDate()}일(${WD[d.getDay()]})`;
+  if(withTime) return s + ` ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  return s;
+}
+function firstNum(s){ if(!s) return null; const m=String(s).match(/-?\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
+function lvClass(level){ return {'상향':'lv-sang','소신':'lv-so','안정':'lv-an','하향':'lv-ha'}[level]||'lv-an'; }
+function lvColor(level){ return {'상향':'var(--rose)','소신':'var(--gold)','안정':'var(--sage)','하향':'var(--blue)'}[level]||'var(--sage)'; }
+function lvTag(level){ return {'상향':'t-rose','소신':'t-gold','안정':'t-sage','하향':'t-blue'}[level]||'t-sage'; }
+function posTag(p){ p=p||''; if(p.includes('확실')||p.includes('높음'))return 't-teal'; if(p.includes('유력'))return 't-sage'; return 't-gray'; }
+function posRank(p){ p=p||''; if(p.includes('확실'))return 4; if(p.includes('유력'))return 3; if(p.includes('높음'))return 2; if(p.includes('낮음'))return 1; return 0; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* collect events */
+function eventsOf(e){
+  const evs=[];
+  ['d1','interview','silgi','final'].forEach(k=>{
+    if(e[k]){ const d=parseDT(e[k]); if(d) evs.push({kind:k, date:d, raw:e[k+'Raw']||'', entry:e}); }
+  });
+  return evs;
+}
+const ALL_EVENTS = DATA.flatMap(eventsOf);
+
+/* ============ HOME ============ */
+function renderHome(){
+  // stats
+  const order=[['상향','상향','lv-sang'],['소신','소신','lv-so'],['안정','안정','lv-an'],['하향','하향','lv-ha']];
+  const counts={}; DATA.forEach(e=>counts[e.level]=(counts[e.level]||0)+1);
+  document.getElementById('stats').innerHTML = order.map(([k,lbl,cls])=>
+    `<div class="stat ${cls}"><b>${counts[k]||0}</b><span>${lbl}</span></div>`).join('');
+  const schools = new Set(DATA.map(e=>e.school));
+  document.getElementById('total-line').textContent = `${schools.size}개교 · ${DATA.length}개 학과`;
+
+  // upcoming — 실기고사 + 실기대회, D-day 표시
+  const now=new Date();
+  let evs = DATA.filter(e=>e.silgi).map(e=>({date:parseDT(e.silgi), school:e.school, dept:e.dept, kind:'silgi', raw:e.silgiRaw||''}));
+  evs = evs.concat(EXTRA_CONTEST.map(x=>({date:new Date(2026,x.m-1,x.d), school:x.school, dept:'', kind:'contest', raw:''})));
+  const future = evs.filter(x=>x.date>=now).sort((a,b)=>a.date-b.date);
+  const list = (future.length?future:evs.sort((a,b)=>a.date-b.date)).slice(0,7);
+  document.getElementById('upcoming').innerHTML = list.map(x=>{
+    const hasTime = !!x.raw.match(/시|:/);
+    const days=Math.ceil((x.date-now)/86400000);
+    const dd = days>0?`D-${days}`:(days===0?'D-DAY':`D+${-days}`);
+    const name = x.dept ? `${esc(x.school)} · ${esc(x.dept)}` : esc(x.school);
+    return `<div class="up-item"><span class="up-dot ev-${KIND[x.kind].cls}"></span>
+      <div class="u-main"><b>${name}</b>
+      <span>${KIND[x.kind].label} · ${fmtKDate(x.date, hasTime)}</span></div>
+      <div class="u-dday k-${x.kind}">${dd}</div></div>`;
+  }).join('');
+
+  renderHomeCards();
+  document.querySelectorAll('#sort-toggle button').forEach(b=>b.addEventListener('click',()=>{
+    homeSort=b.dataset.sort;
+    document.querySelectorAll('#sort-toggle button').forEach(x=>x.classList.toggle('on',x===b));
+    renderHomeCards();
+  }));
+}
+let homeSort='level';
+function renderHomeCards(){
+  const arr=[...DATA].sort((a,b)=>{
+    const la=LEVEL_RANK[a.level]||0, lb=LEVEL_RANK[b.level]||0;
+    const pa=posRank(a.possibility), pb=posRank(b.possibility);
+    if(homeSort==='pos') return (pb-pa) || (lb-la);
+    return (lb-la) || (pb-pa);
+  });
+  document.getElementById('home-cards').innerHTML = arr.map(e=>
+    `<button class="card-link" data-goto="${e.id}">
+      <div class="cl-top">
+        <div class="cl-title"><span class="cl-school">${esc(e.school)}</span><span class="cl-dept">${esc(e.dept)}</span></div>
+        <div class="cl-pills">
+          <span class="lv-pill ${lvTag(e.level)}">${esc(e.level)}</span>
+          <span class="tag ${posTag(e.possibility)}">${esc(e.possibility)}</span>
+        </div>
+      </div>
+      <div class="cl-tags">
+        <span class="tag t-plum">${esc(e.jeonhyeong)}</span>
+        <span class="tag t-terra">${esc(e.jiwonGubun)}</span>
+      </div>
+    </button>`).join('');
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{
+    show('insight'); goTo(+b.dataset.goto-1);
+  }));
+}
+
+/* ============ INSIGHT ============ */
+let curIdx=0, chartsBuilt=false;
+function chartsFor(e){
+  const years=['24','25','26'];
+  const comp = years.map(y=>firstNum(e.gyeongjaeng[y]));
+  return {comp, hasComp:comp.some(v=>v!=null)};
+}
+// 입결 문자열에서 (지표명, 값) 쌍을 모두 추출 — 예: "2.7 (합격자평균)\n2.59 (최종50%cut)"
+function parseIpg(str){
+  if(!str) return [];
+  const s=String(str).replace(/\n/g,' ');
+  const re=/(미공개|미정|-?\d+(?:\.\d+)?|-)\s*\(([^)]+)\)/g;
+  const out=[]; let m;
+  while((m=re.exec(s))){
+    const raw=m[1];
+    out.push({label:m[2].trim(), val:/^-?\d/.test(raw)?parseFloat(raw):null});
+  }
+  return out;
+}
+// 연도별(24→26) 입결 지표를 시리즈로 구성
+function ipgSeries(e){
+  const order=[];
+  ['26','25','24'].forEach(y=>parseIpg(e.ipgyeol[y]).forEach(p=>{ if(!order.includes(p.label)) order.push(p.label); }));
+  const maps={}; ['24','25','26'].forEach(y=>{ const mp={}; parseIpg(e.ipgyeol[y]).forEach(p=>mp[p.label]=p.val); maps[y]=mp; });
+  const datasets=order.map(label=>({label, data:['24','25','26'].map(y=> maps[y][label]!=null?maps[y][label]:null)}));
+  return {labels:['24년','25년','26년'], datasets, any:datasets.some(d=>d.data.some(v=>v!=null))};
+}
+function ipgDetail(e){
+  const years=[['26','26년'],['25','25년'],['24','24년']];
+  const rows=years.filter(([y])=> e.ipgyeol[y] && e.ipgyeol[y]!=='-').map(([y,lbl])=>
+    `<div class="ipg-line"><b>${lbl}</b>  ${esc(e.ipgyeol[y])}</div>`);
+  return rows.join('');
+}
+function pageHTML(e){
+  // countdown cards
+  const cdKinds=['d1','silgi','interview','final'].filter(k=>e[k]);
+  const cds = cdKinds.map(k=>{
+    const d=parseDT(e[k]); const withTime = !!(e[k+'Raw']||'').match(/시|:/);
+    return `<div class="cd k-${k}" data-cd="${e[k]}" data-kind="${k}">
+      <div class="cd-info"><div class="cd-label">${KIND[k].label}</div>
+      <div class="cd-date">${fmtKDate(d, withTime)}</div></div>
+      <div class="cd-clock" data-clock>—</div></div>`;
+  }).join('');
+
+  const c=chartsFor(e);
+  const ipgS=ipgSeries(e);
+  const compChart = c.hasComp
+    ? `<div class="block"><div class="b-title"><i class="fa-solid fa-chart-column"></i>경쟁률 추이 (24→26년)</div>
+        <div class="chart-wrap"><canvas id="comp-${e.id}"></canvas></div>
+        <div class="chart-note">단위 : 대 1 (지원자수 ÷ 모집인원)</div></div>` : '';
+  const ipgChart = ipgS.any
+    ? `<div class="block"><div class="b-title"><i class="fa-solid fa-chart-line"></i>과거 입결 추이 (24→26년)</div>
+        <div class="chart-wrap"><canvas id="ipg-${e.id}"></canvas></div>
+        <div class="chart-note">※ 등급(석차)은 낮을수록 우수 — 위쪽이 상위권</div>
+        <div class="ipgyeol-detail">${ipgDetail(e)}</div></div>`
+    : `<div class="block"><div class="b-title"><i class="fa-solid fa-chart-line"></i>과거 입결</div>
+        <div class="empty-note">공개된 입결 등급 정보가 없습니다 (실기 비중 전형).</div></div>`;
+
+  // seonbal table
+  const sb=e.seonbal;
+  const sbTable=`<table class="tbl"><tr><th>27년<br><small>(모집)</small></th><th>26년</th><th>25년</th><th>24년</th></tr>
+    <tr><td><b>${esc(sb['27']||'-')}</b></td><td>${esc(sb['26']||'-')}</td><td>${esc(sb['25']||'-')}</td><td>${esc(sb['24']||'-')}</td></tr></table>`;
+
+  return `<article class="page" data-idx>
+    <div class="p-head">
+      <div class="ph-title"><span class="ph-school">${esc(e.school)}</span><span class="ph-dept">${esc(e.dept)}</span></div>
+      <div class="lv-corner">
+        <span class="lv-pill ${lvTag(e.level)}">${esc(e.level)}</span>
+        <span class="tag ${posTag(e.possibility)}">${esc(e.possibility)}</span>
+      </div>
+    </div>
+
+    <div class="tags" style="margin-top:13px">
+      <span class="tag t-plum">#${esc(e.jeonhyeong)}</span>
+      <span class="tag t-terra">#${esc(e.jiwonGubun)}</span>
+      <span class="tag t-gold">#${esc(e.method)}</span>
+      ${e.suneungBefore==='O'?'<span class="tag t-teal">#수능 전 발표</span>':''}
+    </div>
+
+    ${awardBlock(e)}
+
+    <div class="block"><div class="b-title"><i class="fa-solid fa-stopwatch"></i>D-DAY</div>
+      <div class="cd-grid">${cds||'<div class="empty-note">등록된 일정이 없습니다.</div>'}</div></div>
+
+    <div class="block"><div class="b-title"><i class="fa-regular fa-calendar-check"></i>주요 일정</div>
+      ${row('1단계 발표', e.d1Raw)}${row('면접', e.interviewRaw)}${row('실기고사', e.silgiRaw)}${row('최종발표', e.finalRaw)}
+    </div>
+
+    <div class="block"><div class="b-title"><i class="fa-solid fa-list-check"></i>전형 방법</div>
+      ${row('전형방법', e.method)}<div class="mojip" style="margin-top:8px">${esc(e.mojip)}</div></div>
+
+    <div class="block"><div class="b-title"><i class="fa-solid fa-users"></i>선발 인원 (괄호=추가합격)</div>${sbTable}</div>
+
+    ${compChart}
+    ${ipgChart}
+
+    ${e.extra?`<div class="block"><div class="b-title"><i class="fa-solid fa-circle-info"></i>추가 정보</div><div class="extra">${esc(e.extra)}</div></div>`:''}
+  </article>`;
+}
+function row(k,v){ if(!v) return ''; return `<div class="info-row"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`; }
+function toggleAward(h){ h.closest('.block').classList.toggle('collapsed'); }
+function awardItems(id){
+  if(id===3||id===4) return [{cap:'26년 5월 2일 오전, 제시물 : "라디오"와 "페인트롤"', img:'유민_경희.jpg'}];
+  if(id===6) return [{cap:'26년 6월 4일 , 제시물 : "종이컵"과 "꼬리빗"', img:'유민_한양_특선.jpg'},{cap:'26년 6월 7일 , 제시물 : "오레오쿠키"와 "나사못"', img:'유민_한양_입선.jpg'}];
+  return [];
+}
+function awardBlock(e){
+  const items=awardItems(e.id);
+  if(!items.length) return '';
+  const body=items.map(it=>`<div class="award-item"><div class="award-cap">${esc(it.cap)}</div>
+    <img class="award-img" src="img/${it.img}" alt="${esc(e.school)} 실기 수상작" loading="lazy"></div>`).join('');
+  return `<div class="block has-body" data-award>
+    <div class="b-title award-head" onclick="toggleAward(this)">
+      <span><i class="fa-solid fa-trophy"></i>수상이력</span>
+      <i class="fa-solid fa-chevron-up toggle-ic"></i>
+    </div>
+    <div class="award-body">${body}</div>
+  </div>`;
+}
+
+function renderInsight(){
+  document.getElementById('flick').innerHTML = DATA.map(pageHTML).join('');
+  document.getElementById('dots').innerHTML = DATA.map((_,i)=>`<i data-dot="${i}"></i>`).join('');
+  document.querySelectorAll('[data-dot]').forEach(d=>d.addEventListener('click',()=>goTo(+d.dataset.dot)));
+}
+function buildCharts(){
+  if(chartsBuilt || typeof Chart==='undefined') return;
+  chartsBuilt=true;
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 12;
+  const IPG_COLORS=['#6c5b73','#c3573c','#3f8a86','#c9982f','#b24a63'];
+  const valueLabel = {
+    id:'valueLabel',
+    afterDatasetsDraw(chart,a,opts){
+      const {ctx}=chart;
+      chart.data.datasets.forEach((ds,di)=>{
+        chart.getDatasetMeta(di).data.forEach((el,i)=>{
+          const v=ds.data[i]; if(v==null) return;
+          ctx.save(); ctx.fillStyle=opts.color||'#2c2622';
+          ctx.font='700 12px '+Chart.defaults.font.family; ctx.textAlign='center';
+          ctx.fillText(v, el.x, el.y-7); ctx.restore();
+        });
+      });
+    }
+  };
+  DATA.forEach(e=>{
+    const c=chartsFor(e);
+    if(c.hasComp){
+      new Chart(document.getElementById('comp-'+e.id),{
+        type:'bar',
+        data:{labels:['24년','25년','26년'],datasets:[{data:c.comp,backgroundColor:'#c3573c',borderRadius:6,barPercentage:.6}]},
+        options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18}},
+          plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y+' : 1'}}},
+          scales:{y:{beginAtZero:true,grid:{color:'#eee5d6'},title:{display:true,text:'경쟁률(대 1)'}},x:{grid:{display:false}}}},
+        plugins:[valueLabel]
+      });
+    }
+    const ipgS=ipgSeries(e);
+    if(ipgS.any){
+      const single = ipgS.datasets.length===1;
+      const ds = ipgS.datasets.map((d,i)=>{
+        const col=IPG_COLORS[i%IPG_COLORS.length];
+        return {label:d.label, data:d.data, borderColor:col, borderWidth:2.5,
+          backgroundColor: single?'rgba(108,91,115,.12)':'transparent', fill:single, tension:.3, spanGaps:true,
+          pointRadius:5, pointHoverRadius:7, pointBackgroundColor:col, pointBorderColor:'#fff', pointBorderWidth:2};
+      });
+      new Chart(document.getElementById('ipg-'+e.id),{
+        type:'line',
+        data:{labels:ipgS.labels, datasets:ds},
+        options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18,bottom:2}},
+          plugins:{legend:{display:!single, position:'bottom', labels:{boxWidth:9,boxHeight:9,usePointStyle:true,font:{size:11.5},padding:9,color:'#2c2622'}},
+            tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y} 등급`}}},
+          scales:{y:{reverse:true,grid:{color:'#eee5d6'},title:{display:true,text:'등급(↓우수)'},ticks:{precision:1}},x:{grid:{display:false}}}},
+        plugins: single?[valueLabel]:[]
+      });
+    }
+  });
+}
+let scrollLock=0;
+function goTo(i){
+  const flick=document.getElementById('flick');
+  i=Math.max(0,Math.min(DATA.length-1,i));
+  curIdx=i;
+  scrollLock=Date.now()+800; // ignore scroll-driven updates while animating
+  flick.scrollTo({left:i*flick.clientWidth,behavior:'smooth'});
+  updateIdx();
+}
+function updateIdx(){
+  const e=DATA[curIdx];
+  document.getElementById('cur-meta').innerHTML = `${esc(e.school)} <span>${curIdx+1} / ${DATA.length}</span>`;
+  document.querySelectorAll('[data-dot]').forEach((d,i)=>d.classList.toggle('on',i===curIdx));
+}
+document.getElementById('prevBtn').addEventListener('click',()=>goTo(curIdx-1));
+document.getElementById('nextBtn').addEventListener('click',()=>goTo(curIdx+1));
+
+/* ============ CALENDAR ============ */
+const APPLY_PERIOD = {m:9,start:7,end:11, label:'수시접수'};
+
+function renderCalendar(){
+  const byDate={};
+  const push=(date, ev)=>{ const k=`${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`; (byDate[k]=byDate[k]||[]).push(ev); };
+  ALL_EVENTS.forEach(ev=>push(ev.date, ev));
+  // 추가 실기대회
+  EXTRA_CONTEST.forEach(x=>push(new Date(2026,x.m-1,x.d), {kind:'contest', date:new Date(2026,x.m-1,x.d), entry:{school:x.school,dept:''}}));
+  // 수시접수 (기간 일정)
+  for(let d=APPLY_PERIOD.start; d<=APPLY_PERIOD.end; d++){
+    const dt=new Date(2026,APPLY_PERIOD.m-1,d);
+    push(dt, {kind:'apply', date:dt, entry:{school:'수시접수',dept:''}, periodStart:(d===APPLY_PERIOD.start)});
+  }
+  const today=new Date(); const todayKey=`${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+
+  let html='';
+  for(let mo=7; mo<=12; mo++){
+    const first=new Date(2026,mo-1,1);
+    const days=new Date(2026,mo,0).getDate();
+    const lead=first.getDay();
+    let cells='';
+    for(let i=0;i<lead;i++) cells+=`<div class="cell empty"></div>`;
+    for(let d=1; d<=days; d++){
+      const dow=new Date(2026,mo-1,d).getDay();
+      const key=`2026-${mo}-${d}`;
+      const evs=byDate[key]||[];
+      const dotCls = dow===0?'sun':(dow===6?'sat':'');
+      const dots = evs.map(ev=>`<i class="ev-${KIND[ev.kind].cls}"></i>`).join('');
+      const isToday = key===todayKey;
+      cells+=`<div class="cell ${evs.length?'has':''} ${isToday?'today':''}"><div class="dnum ${dotCls}">${d}</div>
+        ${evs.length?`<div class="evdots">${dots}</div>`:''}</div>`;
+    }
+    // agenda
+    const agendaRows=[];
+    for(let d=1; d<=days; d++){
+      const evs=byDate[`2026-${mo}-${d}`]; if(!evs) continue;
+      const dow=new Date(2026,mo-1,d).getDay();
+      const evRows=evs.filter(ev=> ev.kind!=='apply' || ev.periodStart).map(ev=>{
+        if(ev.kind==='apply'){
+          return `<div class="ag-ev"><i class="ev-apply"></i><b>수시접수 기간</b> 9월 ${APPLY_PERIOD.start}일 ~ ${APPLY_PERIOD.end}일
+            <span class="ev-kind ek-apply">수시접수</span></div>`;
+        }
+        return `<div class="ag-ev"><i class="ev-${KIND[ev.kind].cls}"></i>
+          <b>${esc(ev.entry.school)}</b> ${esc(ev.entry.dept)}
+          <span class="ev-kind ek-${KIND[ev.kind].cls}">${KIND[ev.kind].short}</span></div>`;
+      });
+      if(!evRows.length) continue;
+      agendaRows.push(`<div class="ag-row"><div class="ag-date"><b>${d}</b><span>${WD[dow]}</span></div>
+        <div class="ag-evs">${evRows.join('')}</div></div>`);
+    }
+
+    html+=`<div class="month">
+      <div class="month-h">2026년 ${mo}월 <small>${agendaRows.length}개 일정</small></div>
+      <div class="dow"><div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div></div>
+      <div class="grid">${cells}</div>
+      ${agendaRows.length?`<div class="agenda">${agendaRows.join('')}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('calendar').innerHTML=html;
+}
+
+/* ============ NAV / ROUTER ============ */
+function show(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('on',b.dataset.screen===name));
+  if(name==='insight'){ setTimeout(()=>{buildCharts(); goTo(curIdx);},30); }
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.bottom-nav button').forEach(b=>
+  b.addEventListener('click',()=>{
+    const name=b.dataset.screen;
+    if(name==='insight'){ show(name); goTo(0); const p=document.querySelectorAll('.page')[0]; if(p) p.scrollTop=0; }
+    else { show(name); window.scrollTo(0,0); }
+  }));
+
+// track flick scroll -> current index
+const flick=document.getElementById('flick');
+let scrollTmr;
+flick.addEventListener('scroll',()=>{
+  clearTimeout(scrollTmr);
+  scrollTmr=setTimeout(()=>{
+    if(Date.now()<scrollLock) return;
+    const i=Math.round(flick.scrollLeft/flick.clientWidth);
+    if(i!==curIdx){curIdx=i;updateIdx();}
+  },90);
+});
+
+/* ============ COUNTDOWN TICK ============ */
+function tick(){
+  const now=new Date();
+  const p=n=>String(n).padStart(2,'0');
+  // insight countdown clocks
+  document.querySelectorAll('.cd[data-cd]').forEach(el=>{
+    const t=parseDT(el.dataset.cd); if(!t) return;
+    const clk=el.querySelector('[data-clock]');
+    let diff=t-now;
+    if(diff<=0){ el.classList.add('done'); clk.textContent='일정 종료'; return; }
+    el.classList.remove('done');
+    const day=Math.floor(diff/86400000); diff-=day*86400000;
+    const h=Math.floor(diff/3600000); diff-=h*3600000;
+    const m=Math.floor(diff/60000); diff-=m*60000;
+    const s=Math.floor(diff/1000);
+    clk.innerHTML=`${day}<small>일</small>${p(h)}<small>시</small>${p(m)}<small>분</small>${p(s)}<small>초</small>`;
+  });
+}
+
+/* ============ GALLERY ============ */
+function renderGallery(){
+  let html='';
+  for(let i=1;i<=15;i++){
+    const n=String(i).padStart(2,'0');
+    html+=`<figure class="art">
+      <figcaption class="art-no"><b>작품 ${n}</b><span>/ 15</span><i class="ln"></i></figcaption>
+      <img src="img/작품${n}.jpg" loading="lazy" alt="성유민 작품 ${n}">
+    </figure>`;
+  }
+  document.getElementById('gallery').innerHTML=html;
+}
+
+/* ============ INIT ============ */
+renderHome();
+renderInsight();
+renderCalendar();
+renderGallery();
+updateIdx();
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
