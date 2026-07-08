@@ -154,6 +154,33 @@ body{
 .award-item + .award-item{margin-top:20px;}
 .award-cap{font-size:14px;font-weight:700;color:#473f37;margin-bottom:9px;line-height:1.55;}
 .award-img{width:100%;border-radius:12px;display:block;border:1px solid var(--line);}
+/* 대회수상작 캐러셀 */
+.contest{position:relative;}
+.contest-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;border-radius:12px;}
+.contest-track::-webkit-scrollbar{display:none;}
+.cw-slide{flex:0 0 100%;width:100%;scroll-snap-align:center;display:flex;flex-direction:column;padding:2px;}
+.cw-label{align-self:flex-start;font-size:13px;font-weight:800;padding:5px 13px;border-radius:999px;margin-bottom:9px;}
+.lab-daesang{background:linear-gradient(135deg,#c9982f,#a56d12);color:#fff;box-shadow:0 2px 8px rgba(165,109,18,.4);}
+.lab-gold{background:var(--gold-soft);color:#9a7011;}
+.lab-silver{background:#e8e4dc;color:#66605a;}
+.lab-bronze{background:#eed9c6;color:#8c5a32;}
+.cw-img-wrap{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;}
+.cw-img-wrap img{width:100%;display:block;max-height:58vh;object-fit:contain;background:#fff;-webkit-user-drag:none;}
+.cw-zoom-hint{position:absolute;right:8px;bottom:8px;background:rgba(44,38,34,.72);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:5px;pointer-events:none;}
+.cw-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(44,38,34,.5);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding-bottom:3px;}
+.cw-nav:active{background:rgba(44,38,34,.75);}
+.cw-prev{left:6px;} .cw-next{right:6px;}
+.cw-counter{text-align:center;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-top:11px;letter-spacing:.3px;}
+.cw-counter b{color:var(--terra);font-size:14px;}
+/* 이미지 확대 뷰어 (핀치/드래그 줌) */
+.zoom-overlay{position:fixed;inset:0;z-index:200;background:rgba(18,14,10,.94);display:none;}
+.zoom-overlay.on{display:block;}
+.zoom-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;}
+.zoom-img{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;}
+.zoom-close{position:fixed;top:16px;right:16px;z-index:210;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:19px;cursor:pointer;}
+.zoom-close:active{background:rgba(255,255,255,.3);}
+.zoom-label{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:205;color:#fff;font-size:14px;font-weight:800;background:rgba(0,0,0,.4);padding:6px 16px;border-radius:999px;}
+.zoom-hint2{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:205;color:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;white-space:nowrap;}
 /* countdown */
 .cd-grid{display:flex;flex-direction:column;gap:10px;}
 .cd{border-radius:13px;padding:13px 15px;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -338,6 +365,14 @@ body{
       <div class="footer">© 2026 유민입시전략 (by.맹이뿌지). All rights reserved.</div>
     </div>
   </section>
+
+  <!-- IMAGE ZOOM VIEWER -->
+  <div id="zoom-overlay" class="zoom-overlay">
+    <div class="zoom-label" id="zoom-label"></div>
+    <button class="zoom-close" id="zoom-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+    <div class="zoom-stage" id="zoom-stage"><img class="zoom-img" id="zoom-img" alt="" draggable="false"></div>
+    <div class="zoom-hint2">두 손가락으로 확대 · 더블탭 확대/축소 · 드래그 이동</div>
+  </div>
 
   <!-- NAV -->
   <nav class="bottom-nav">
@@ -946,6 +981,7 @@ function pageHTML(e){
     </div>
 
     ${awardBlock(e)}
+    ${contestBlock(e)}
 
     <div class="block"><div class="b-title"><i class="fa-solid fa-stopwatch"></i>D-DAY</div>
       <div class="cd-grid">${cds||'<div class="empty-note">등록된 일정이 없습니다.</div>'}</div></div>
@@ -967,6 +1003,53 @@ function pageHTML(e){
 }
 function row(k,v){ if(!v) return ''; return `<div class="info-row"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`; }
 function toggleAward(h){ h.closest('.block').classList.toggle('collapsed'); }
+// 대회수상작 (대상→금상→은상→동상)
+const CONTEST_WORKS = (()=>{
+  const pad=n=>String(n).padStart(2,'0');
+  const a=[{label:'대상', img:'대상.png'}];
+  for(let i=1;i<=5;i++) a.push({label:`금상 ${i}번`, img:`금상_${pad(i)}.png`});
+  for(let i=1;i<=8;i++) a.push({label:`은상 ${i}번`, img:`은상_${pad(i)}.png`});
+  for(let i=1;i<=20;i++) a.push({label:`동상 ${i}번`, img:`동상_${pad(i)}.png`});
+  return a;
+})();
+function labClass(l){ if(l.startsWith('대상'))return 'lab-daesang'; if(l.startsWith('금상'))return 'lab-gold'; if(l.startsWith('은상'))return 'lab-silver'; return 'lab-bronze'; }
+function contestBlock(e){
+  if(!(e.id===3||e.id===4)) return '';
+  const slides=CONTEST_WORKS.map(w=>`<div class="cw-slide">
+      <span class="cw-label ${labClass(w.label)}">${w.label}</span>
+      <div class="cw-img-wrap" data-label="${esc(w.label)}" onclick="openZoom(this)">
+        <img src="img/${w.img}" alt="${esc(w.label)}" loading="lazy" draggable="false">
+        <span class="cw-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i>탭하여 확대</span>
+      </div></div>`).join('');
+  return `<div class="block has-body collapsed" data-award>
+    <div class="b-title award-head" onclick="toggleAward(this)">
+      <span><i class="fa-solid fa-medal"></i>대회수상작</span>
+      <i class="fa-solid fa-chevron-up toggle-ic"></i>
+    </div>
+    <div class="award-body">
+      <div class="contest">
+        <button class="cw-nav cw-prev" onclick="cwNav(this,-1)" aria-label="이전">‹</button>
+        <div class="contest-track">${slides}</div>
+        <button class="cw-nav cw-next" onclick="cwNav(this,1)" aria-label="다음">›</button>
+        <div class="cw-counter"><b class="cw-cur">1</b> / ${CONTEST_WORKS.length}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function cwNav(btn,dir){
+  const track=btn.closest('.contest').querySelector('.contest-track');
+  const w=track.clientWidth||1;
+  const i=Math.max(0,Math.min(CONTEST_WORKS.length-1, Math.round(track.scrollLeft/w)+dir));
+  // 즉시 이동 (smooth 사용 시 지연 로딩 이미지의 레이아웃 변화로 스냅이 0으로 되돌아가는 문제 방지)
+  track.scrollLeft=i*w;
+}
+function initContest(){
+  document.querySelectorAll('.contest').forEach(c=>{
+    const track=c.querySelector('.contest-track'), cur=c.querySelector('.cw-cur');
+    let t; track.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{
+      cur.textContent=Math.round(track.scrollLeft/(track.clientWidth||1))+1; },70); });
+  });
+}
 function awardItems(id){
   if(id===3||id===4) return [{cap:'26년 5월 2일 오전, 제시물 : "라디오"와 "페인트롤"', img:'유민_경희.jpg'}];
   if(id===6) return [{cap:'26년 6월 4일 , 제시물 : "종이컵"과 "꼬리빗"', img:'유민_한양_특선.jpg'},{cap:'26년 6월 7일 , 제시물 : "오레오쿠키"와 "나사못"', img:'유민_한양_입선.jpg'}];
@@ -1182,11 +1265,62 @@ function renderGallery(){
   document.getElementById('gallery').innerHTML=html;
 }
 
+/* ============ IMAGE ZOOM VIEWER ============ */
+(function(){
+  const ov=document.getElementById('zoom-overlay'), stage=document.getElementById('zoom-stage'),
+        img=document.getElementById('zoom-img'), lbl=document.getElementById('zoom-label');
+  let scale=1, tx=0, ty=0;
+  const pts=new Map();
+  let baseDist=0, baseScale=1, baseMid=null, baseTx=0, baseTy=0, lastTap=0, moved=0;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const apply=()=>{ img.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`; };
+  const reset=()=>{ scale=1; tx=0; ty=0; apply(); };
+  window.openZoom=function(wrap){
+    const im=wrap.querySelector('img');
+    img.src=im.currentSrc||im.src; lbl.textContent=wrap.dataset.label||'';
+    reset(); ov.classList.add('on');
+  };
+  function close(){ ov.classList.remove('on'); img.src=''; }
+  document.getElementById('zoom-close').addEventListener('click',close);
+  ov.addEventListener('pointerdown',e=>{ if(e.target===ov) close(); });
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  stage.addEventListener('pointerdown',e=>{
+    stage.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0;
+    if(pts.size===2){ const p=[...pts.values()]; baseDist=dist(p[0],p[1])||1; baseScale=scale; baseMid=mid(p[0],p[1]); baseTx=tx; baseTy=ty; }
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId)) return;
+    const prev=pts.get(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){
+      const p=[...pts.values()], d=dist(p[0],p[1]), m=mid(p[0],p[1]);
+      scale=clamp(baseScale*d/baseDist,1,5);
+      tx=baseTx+(m.x-baseMid.x); ty=baseTy+(m.y-baseMid.y); apply();
+    } else if(pts.size===1 && scale>1){
+      tx+=e.clientX-prev.x; ty+=e.clientY-prev.y; moved+=Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y); apply();
+    }
+  });
+  function up(e){
+    pts.delete(e.pointerId);
+    if(pts.size===0){
+      if(scale<=1.01){ reset(); }
+      const now=Date.now();
+      if(moved<8 && now-lastTap<300){ scale=scale>1.5?1:2.6; if(scale===1){tx=0;ty=0;} apply(); lastTap=0; }
+      else lastTap=now;
+    }
+  }
+  stage.addEventListener('pointerup',up);
+  stage.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); });
+  stage.addEventListener('wheel',e=>{ e.preventDefault(); scale=clamp(scale-e.deltaY*0.0022,1,5); if(scale<=1){tx=0;ty=0;} apply(); },{passive:false});
+})();
+
 /* ============ INIT ============ */
 renderHome();
 renderInsight();
 renderCalendar();
 renderGallery();
+initContest();
 updateIdx();
 tick(); setInterval(tick,1000);
 </script>
